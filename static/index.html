@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CopyToNas - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .tech-stack {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 CopyToNas</h1>
+            <p class="tagline">Outil de transfert SFTP avec interface CLI et Web</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="getting-started.html">Démarrage</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="api-reference.html">Référence API</a>
+        </nav>
+
+        <div class="content">
+            <h2>Bienvenue dans CopyToNas</h2>
+            <p>CopyToNas est un outil puissant et convivial pour copier des fichiers et des répertoires depuis des serveurs SFTP vers votre système local. Il offre une double interface (CLI pour l'automatisation et Web UI pour l'interactivité) avec un suivi en temps réel de la progression des transferts.</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Double Interface</h3>
+                    <p>Interface en ligne de commande pour l'automatisation et interface web Blazor pour une utilisation interactive avec progression visuelle en temps réel.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Suivi de Progression</h3>
+                    <p>Affichage en temps réel de la progression des transferts avec pourcentage, vitesse de transfert, et temps estimé restant.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Sécurisé</h3>
+                    <p>Connexions SFTP sécurisées avec authentification par mot de passe. Les mots de passe ne sont jamais stockés localement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📁</div>
+                    <h3>Explorateur de Fichiers</h3>
+                    <p>Interface web avec explorateur de fichiers interactif pour naviguer facilement dans les répertoires distants et locaux.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Copie Récursive</h3>
+                    <p>Téléchargez des structures de répertoires complètes avec tous les sous-répertoires et fichiers en maintenant la hiérarchie.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Journalisation Avancée</h3>
+                    <p>Logs structurés avec Serilog, rotation automatique quotidienne, et affichage en temps réel dans l'interface web.</p>
+                </div>
+            </div>
+
+            <div class="tech-stack">
+                <h2>Stack Technologique</h2>
+                <div class="tech-badges">
+                    <span class="badge">.NET 9.0</span>
+                    <span class="badge">C#</span>
+                    <span class="badge">Blazor Server</span>
+                    <span class="badge">Tmds.Ssh</span>
+                    <span class="badge">Serilog</span>
+                    <span class="badge">Bootstrap 5</span>
+                    <span class="badge">System.CommandLine</span>
+                </div>
+
+                <p style="margin-top: 20px;">
+                    <strong>Backend:</strong> .NET 9.0 avec Tmds.Ssh pour les opérations SFTP, Serilog pour la journalisation structurée.<br>
+                    <strong>Frontend:</strong> ASP.NET Core Blazor (Server-side) avec Bootstrap 5 et FontAwesome.
+                </p>
+            </div>
+
+            <div class="cta-section">
+                <h2>Commencez Maintenant</h2>
+                <p style="margin-bottom: 20px;">Découvrez comment installer et utiliser CopyToNas en quelques minutes</p>
+                <a href="getting-started.html" class="cta-button">Guide de Démarrage</a>
+                <a href="configuration.html" class="cta-button">Configuration</a>
+            </div>
+
+            <h2 style="margin-top: 40px;">Cas d'Usage</h2>
+
+            <h3>Interface CLI (Automatisation)</h3>
+            <p>Parfait pour les scripts, les tâches cron et l'automatisation:</p>
+            <pre style="background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto;"><code>sftp-copy-tool --host sftp.example.com --username user --password pass \
+  --remote-path /remote/folder --local-path /local/dest --recursive</code></pre>
+
+            <h3 style="margin-top: 20px;">Interface Web (Interactive)</h3>
+            <p>Interface conviviale pour les transferts ponctuels:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Parcourez les répertoires distants avec l'explorateur de fichiers</li>
+                <li>Sélectionnez visuellement les fichiers/dossiers</li>
+                <li>Surveillez la progression en temps réel</li>
+                <li>Testez les connexions avant le transfert</li>
+                <li>Sauvegarde automatique des paramètres de connexion</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 CopyToNas - Documentation</p>
+        </footer>
+    </div>
+</body>
+</html>

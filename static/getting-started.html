@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide de Démarrage - CopyToNas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .inline-code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e83e8c;
+        }
+
+        .step {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📦 Guide de Démarrage</h1>
+            <p class="tagline">Installation et configuration de CopyToNas</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="getting-started.html">Démarrage</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="api-reference.html">Référence API</a>
+        </nav>
+
+        <div class="content">
+            <h2>📋 Prérequis</h2>
+            <p>Avant d'installer CopyToNas, assurez-vous d'avoir:</p>
+            <ul>
+                <li><strong>.NET 9.0 SDK</strong> ou ultérieur installé sur votre système</li>
+                <li><strong>Linux</strong> (testé) ou système compatible</li>
+                <li>Accès à un serveur SFTP (host, port, identifiants)</li>
+                <li>Permissions en lecture/écriture sur les répertoires locaux cibles</li>
+            </ul>
+
+            <div class="info">
+                <strong>ℹ️ Note:</strong> Pour vérifier si .NET 9.0 est installé, exécutez <code class="inline-code">dotnet --version</code>
+            </div>
+
+            <h2>⚙️ Installation</h2>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Cloner le Dépôt</h3>
+                <pre><code>git clone https://github.com/votre-repo/CopyToNas.git
+cd CopyToNas</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Restaurer les Dépendances</h3>
+                <pre><code>dotnet restore</code></pre>
+                <p>Cette commande télécharge toutes les bibliothèques nécessaires:</p>
+                <ul>
+                    <li>Tmds.Ssh (client SFTP)</li>
+                    <li>Serilog (journalisation)</li>
+                    <li>System.CommandLine (CLI)</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span>Compiler le Projet</h3>
+
+                <h4>Pour l'outil CLI:</h4>
+                <pre><code>cd src
+dotnet build
+dotnet publish -c Release -o ../publish</code></pre>
+
+                <h4>Pour l'interface Web:</h4>
+                <pre><code>cd web
+dotnet build
+dotnet publish -c Release -o ../publish-web</code></pre>
+            </div>
+
+            <h2>🚀 Premier Lancement</h2>
+
+            <h3>Mode CLI (Ligne de Commande)</h3>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Transfert Simple d'un Fichier</h3>
+                <pre><code>dotnet run --project src -- \
+  --host sftp.example.com \
+  --username votre-utilisateur \
+  --password votre-mot-de-passe \
+  --remote-path /chemin/distant/fichier.txt \
+  --local-path /chemin/local/destination/</code></pre>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Copie Récursive d'un Répertoire</h3>
+                <pre><code>dotnet run --project src -- \
+  --host sftp.example.com \
+  --username votre-utilisateur \
+  --password votre-mot-de-passe \
+  --remote-path /chemin/distant/dossier \
+  --local-path /chemin/local/destination/ \
+  --recursive</code></pre>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Attention:</strong> Le flag <code class="inline-code">--recursive</code> est requis pour copier des répertoires. Sans ce flag, l'outil retournera une erreur si le chemin distant est un dossier.
+            </div>
+
+            <h3>Mode Web (Interface Graphique)</h3>
+
+            <div class="step">
+                <h3><span class="step-number">1</span>Lancer l'Application Web</h3>
+                <pre><code>cd web
+dotnet run</code></pre>
+                <p>Par défaut, l'application démarre sur <code class="inline-code">http://localhost:5000</code></p>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">2</span>Configurer la Connexion SFTP</h3>
+                <p>Dans l'interface web:</p>
+                <ol>
+                    <li>Entrez l'<strong>hôte</strong> du serveur SFTP (ex: sftp.example.com)</li>
+                    <li>Spécifiez le <strong>port</strong> (par défaut: 22)</li>
+                    <li>Saisissez votre <strong>nom d'utilisateur</strong></li>
+                    <li>Entrez votre <strong>mot de passe</strong></li>
+                    <li>Cliquez sur "Test Connection" pour vérifier</li>
+                </ol>
+            </div>
+
+            <div class="info">
+                <strong>💾 Sauvegarde Automatique:</strong> L'application enregistre automatiquement l'hôte, le port et le nom d'utilisateur dans le localStorage de votre navigateur. Le mot de passe n'est jamais stocké pour des raisons de sécurité.
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">3</span>Naviguer et Transférer</h3>
+                <ol>
+                    <li>Utilisez l'<strong>explorateur de fichiers distant</strong> pour naviguer dans le serveur SFTP</li>
+                    <li>Sélectionnez le <strong>chemin distant</strong> (fichier ou dossier)</li>
+                    <li>Définissez le <strong>chemin local</strong> de destination</li>
+                    <li>Cochez "Récursif" si vous copiez un dossier</li>
+                    <li>Cliquez sur "Start Copy"</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h3><span class="step-number">4</span>Surveiller la Progression</h3>
+                <p>L'interface affiche en temps réel:</p>
+                <ul>
+                    <li>📊 <strong>Pourcentage de progression</strong> (0-100%)</li>
+                    <li>⚡ <strong>Vitesse de transfert</strong> (B/s, KB/s, MB/s, GB/s)</li>
+                    <li>⏱️ <strong>Temps restant estimé</strong></li>
+                    <li>📝 <strong>Logs en direct</strong> (50 dernières entrées)</li>
+                    <li>📁 <strong>Fichier en cours</strong> de transfert</li>
+                </ul>
+            </div>
+
+            <h2>✅ Vérification de l'Installation</h2>
+
+            <h3>Test CLI</h3>
+            <pre><code># Afficher l'aide
+dotnet run --project src -- --help
+
+# Vérifier la version
+dotnet --version</code></pre>
+
+            <div class="success">
+                <strong>✓ Succès:</strong> Si vous voyez l'aide avec la liste des options disponibles, l'installation CLI est réussie.
+            </div>
+
+            <h3>Test Interface Web</h3>
+            <ol>
+                <li>Lancez <code class="inline-code">dotnet run</code> dans le dossier <code class="inline-code">web/</code></li>
+                <li>Ouvrez un navigateur et accédez à <code class="inline-code">http://localhost:5000</code></li>
+                <li>Vous devriez voir l'interface CopyToNas avec les champs de connexion</li>
+            </ol>
+
+            <div class="success">
+                <strong>✓ Succès:</strong> Si l'interface web se charge correctement, l'installation est réussie.
+            </div>
+
+            <h2>🔧 Configuration Optionnelle</h2>
+
+            <h3>Journalisation (Logs)</h3>
+            <p>Par défaut, les logs sont affichés dans la console. Pour activer la journalisation dans des fichiers:</p>
+
+            <pre><code># Avec niveau de log personnalisé
+dotnet run --project src -- \
+  --log-level Debug \
+  --host ... \
+  # autres paramètres</code></pre>
+
+            <p>Niveaux de log disponibles:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Description</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Verbose</code></td>
+                        <td>Tous les détails</td>
+                        <td>Débogage approfondi</td>
+                    </tr>
+                    <tr>
+                        <td><code>Debug</code></td>
+                        <td>Informations de débogage</td>
+                        <td>Développement</td>
+                    </tr>
+                    <tr>
+                        <td><code>Information</code></td>
+                        <td>Informations générales</td>
+                        <td>Par défaut</td>
+                    </tr>
+                    <tr>
+                        <td><code>Warning</code></td>
+                        <td>Avertissements</td>
+                        <td>Production</td>
+                    </tr>
+                    <tr>
+                        <td><code>Error</code></td>
+                        <td>Erreurs uniquement</td>
+                        <td>Production minimale</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Port Personnalisé (Interface Web)</h3>
+            <pre><code>cd web
+dotnet run --urls "http://localhost:8080"</code></pre>
+
+            <h2>🎯 Prochaines Étapes</h2>
+            <ul>
+                <li>📖 Consultez la <a href="configuration.html" style="color: #667eea;">page de Configuration</a> pour les options avancées</li>
+                <li>📚 Explorez la <a href="api-reference.html" style="color: #667eea;">Référence API</a> pour tous les paramètres disponibles</li>
+                <li>🔍 Testez différents scénarios de transfert pour vous familiariser avec l'outil</li>
+            </ul>
+
+            <h2>❓ Dépannage</h2>
+
+            <h3>Erreur: "Connection refused"</h3>
+            <div class="warning">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Vérifiez que le serveur SFTP est accessible (ping, firewall)</li>
+                    <li>Confirmez que le port est correct (généralement 22)</li>
+                    <li>Testez la connexion avec un autre client SFTP (FileZilla, WinSCP)</li>
+                </ul>
+            </div>
+
+            <h3>Erreur: "Authentication failed"</h3>
+            <div class="warning">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Vérifiez votre nom d'utilisateur et mot de passe</li>
+                    <li>Assurez-vous que le compte n'est pas verrouillé</li>
+                    <li>Vérifiez les permissions du compte SFTP</li>
+                </ul>
+            </div>
+
+            <h3>Erreur: "Permission denied" lors de l'écriture locale</h3>
+            <div class="warning">
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Vérifiez les permissions du répertoire de destination local</li>
+                    <li>Exécutez avec les permissions appropriées si nécessaire</li>
+                    <li>Assurez-vous que le chemin de destination existe</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 CopyToNas - Documentation</p>
+        </footer>
+    </div>
+</body>
+</html>

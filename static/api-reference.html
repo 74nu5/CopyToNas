@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Référence API - CopyToNas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .inline-code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e83e8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .api-endpoint {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .method-get {
+            background: #28a745;
+            color: white;
+        }
+
+        .method-post {
+            background: #007bff;
+            color: white;
+        }
+
+        .method-cli {
+            background: #6c757d;
+            color: white;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .response {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Référence API</h1>
+            <p class="tagline">Documentation complète de l'API CLI et des services web</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="getting-started.html">Démarrage</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="api-reference.html">Référence API</a>
+        </nav>
+
+        <div class="content">
+            <div class="toc">
+                <h3>Table des Matières</h3>
+                <ul>
+                    <li><a href="#cli-api">🖥️ API CLI (Ligne de Commande)</a></li>
+                    <li><a href="#web-services">🌐 Services Web</a></li>
+                    <li><a href="#sftp-service">📡 SftpService</a></li>
+                    <li><a href="#progress-tracking">📊 Suivi de Progression</a></li>
+                    <li><a href="#file-explorer">📁 Explorateur de Fichiers</a></li>
+                    <li><a href="#error-handling">⚠️ Gestion des Erreurs</a></li>
+                </ul>
+            </div>
+
+            <h2 id="cli-api">🖥️ API CLI (Ligne de Commande)</h2>
+
+            <p>L'outil en ligne de commande utilise <strong>System.CommandLine</strong> pour le parsing des arguments.</p>
+
+            <div class="api-endpoint">
+                <h3><span class="method method-cli">CLI</span> Commande Principale</h3>
+
+                <h4>Syntaxe</h4>
+                <pre><code>sftp-copy-tool [options]</code></pre>
+
+                <h4>Options Obligatoires</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>--host</code></td>
+                            <td>string</td>
+                            <td>Adresse du serveur SFTP</td>
+                        </tr>
+                        <tr>
+                            <td><code>--username</code></td>
+                            <td>string</td>
+                            <td>Nom d'utilisateur SFTP</td>
+                        </tr>
+                        <tr>
+                            <td><code>--password</code></td>
+                            <td>string</td>
+                            <td>Mot de passe SFTP</td>
+                        </tr>
+                        <tr>
+                            <td><code>--remote-path</code></td>
+                            <td>string</td>
+                            <td>Chemin du fichier/dossier distant</td>
+                        </tr>
+                        <tr>
+                            <td><code>--local-path</code></td>
+                            <td>string</td>
+                            <td>Répertoire de destination local</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Options Facultatives</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Type</th>
+                            <th>Défaut</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>--port</code></td>
+                            <td>int</td>
+                            <td>22</td>
+                            <td>Port du serveur SFTP</td>
+                        </tr>
+                        <tr>
+                            <td><code>--recursive</code></td>
+                            <td>flag</td>
+                            <td>false</td>
+                            <td>Active la copie récursive</td>
+                        </tr>
+                        <tr>
+                            <td><code>--log-level</code></td>
+                            <td>enum</td>
+                            <td>Information</td>
+                            <td>Niveau de journalisation (Verbose, Debug, Information, Warning, Error, Fatal)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Exemple</h4>
+                <pre><code>sftp-copy-tool \
+  --host sftp.example.com \
+  --port 22 \
+  --username admin \
+  --password "secret123" \
+  --remote-path /data/backup \
+  --local-path /mnt/nas/backup \
+  --recursive \
+  --log-level Debug</code></pre>
+
+                <h4>Code de Retour</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Signification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>0</code></td>
+                            <td>Succès</td>
+                        </tr>
+                        <tr>
+                            <td><code>1</code></td>
+                            <td>Erreur générale ou exception</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="web-services">🌐 Services Web</h2>
+
+            <p>L'application Blazor expose plusieurs services pour gérer les opérations SFTP et l'interface utilisateur.</p>
+
+            <h3>SftpExecutionService</h3>
+            <p>Service principal pour exécuter les opérations SFTP avec suivi de progression.</p>
+
+            <div class="api-endpoint">
+                <h4>ExecuteAsync</h4>
+                <p><strong>Description:</strong> Exécute une opération SFTP (fichier unique ou récursif)</p>
+
+                <h4>Signature</h4>
+                <pre><code>public async Task ExecuteAsync(
+    string host,
+    int port,
+    string username,
+    string password,
+    string remotePath,
+    string localPath,
+    bool recursive,
+    IProgressReporter progressReporter,
+    CancellationToken cancellationToken
+)</code></pre>
+
+                <h4>Paramètres</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Paramètre</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>host</code></td>
+                            <td>string</td>
+                            <td>Adresse du serveur SFTP</td>
+                        </tr>
+                        <tr>
+                            <td><code>port</code></td>
+                            <td>int</td>
+                            <td>Port SFTP (généralement 22)</td>
+                        </tr>
+                        <tr>
+                            <td><code>username</code></td>
+                            <td>string</td>
+                            <td>Nom d'utilisateur</td>
+                        </tr>
+                        <tr>
+                            <td><code>password</code></td>
+                            <td>string</td>
+                            <td>Mot de passe</td>
+                        </tr>
+                        <tr>
+                            <td><code>remotePath</code></td>
+                            <td>string</td>
+                            <td>Chemin distant (absolu)</td>
+                        </tr>
+                        <tr>
+                            <td><code>localPath</code></td>
+                            <td>string</td>
+                            <td>Chemin local de destination</td>
+                        </tr>
+                        <tr>
+                            <td><code>recursive</code></td>
+                            <td>bool</td>
+                            <td>True pour copie récursive</td>
+                        </tr>
+                        <tr>
+                            <td><code>progressReporter</code></td>
+                            <td>IProgressReporter</td>
+                            <td>Interface de rapport de progression</td>
+                        </tr>
+                        <tr>
+                            <td><code>cancellationToken</code></td>
+                            <td>CancellationToken</td>
+                            <td>Token d'annulation</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Exceptions</h4>
+                <ul>
+                    <li><code>ArgumentException</code>: Paramètres invalides</li>
+                    <li><code>InvalidOperationException</code>: Tentative de copie d'un dossier sans --recursive</li>
+                    <li><code>IOException</code>: Erreur d'E/S (lecture/écriture)</li>
+                    <li><code>UnauthorizedAccessException</code>: Permissions insuffisantes</li>
+                </ul>
+            </div>
+
+            <h2 id="sftp-service">📡 SftpService</h2>
+
+            <p>Service bas niveau pour les opérations SFTP utilisant la bibliothèque <strong>Tmds.Ssh</strong>.</p>
+
+            <div class="api-endpoint">
+                <h3>CopyFileAsync</h3>
+                <p><strong>Description:</strong> Copie un fichier unique depuis le serveur SFTP</p>
+
+                <pre><code>public async Task CopyFileAsync(
+    string host,
+    int port,
+    string username,
+    string password,
+    string remotePath,
+    string localPath,
+    IProgress&lt;ProgressInfo&gt;? progress = null
+)</code></pre>
+
+                <h4>ProgressInfo Structure</h4>
+                <pre><code>public class ProgressInfo
+{
+    public long BytesTransferred { get; set; }
+    public long TotalBytes { get; set; }
+    public double Percentage { get; set; }
+    public double SpeedBytesPerSecond { get; set; }
+    public TimeSpan Elapsed { get; set; }
+    public TimeSpan? EstimatedRemaining { get; set; }
+    public string CurrentFile { get; set; }
+}</code></pre>
+            </div>
+
+            <div class="api-endpoint">
+                <h3>CopyDirectoryRecursiveAsync</h3>
+                <p><strong>Description:</strong> Copie récursivement un répertoire complet</p>
+
+                <pre><code>public async Task CopyDirectoryRecursiveAsync(
+    string host,
+    int port,
+    string username,
+    string password,
+    string remotePath,
+    string localPath,
+    IProgress&lt;ProgressInfo&gt;? progress = null
+)</code></pre>
+
+                <div class="info">
+                    <strong>ℹ️ Comportement:</strong> Cette méthode parcourt récursivement tous les sous-dossiers et fichiers, maintenant la structure de répertoires. Les entrées spéciales (<code>.</code> et <code>..</code>) sont ignorées.
+                </div>
+            </div>
+
+            <div class="api-endpoint">
+                <h3>TestConnectionAsync</h3>
+                <p><strong>Description:</strong> Teste la connexion SFTP sans effectuer de transfert</p>
+
+                <pre><code>public async Task&lt;bool&gt; TestConnectionAsync(
+    string host,
+    int port,
+    string username,
+    string password
+)</code></pre>
+
+                <h4>Retour</h4>
+                <ul>
+                    <li><code>true</code>: Connexion réussie</li>
+                    <li><code>false</code>: Échec de connexion (exception levée)</li>
+                </ul>
+            </div>
+
+            <h2 id="progress-tracking">📊 Suivi de Progression</h2>
+
+            <h3>IProgressReporter Interface</h3>
+
+            <pre><code>public interface IProgressReporter
+{
+    void Report(ProgressInfo info);
+    void AddLog(string message);
+    IReadOnlyList&lt;string&gt; GetRecentLogs();
+}</code></pre>
+
+            <div class="api-endpoint">
+                <h3>ProgressReporter (Implémentation)</h3>
+
+                <h4>Propriétés Publiques</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Propriété</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>CurrentProgress</code></td>
+                            <td>ProgressInfo</td>
+                            <td>Informations de progression actuelles</td>
+                        </tr>
+                        <tr>
+                            <td><code>OnProgressChanged</code></td>
+                            <td>Action&lt;ProgressInfo&gt;</td>
+                            <td>Callback appelé lors des mises à jour</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Méthodes</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Méthode</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Report(ProgressInfo info)</code></td>
+                            <td>Met à jour la progression et déclenche le callback</td>
+                        </tr>
+                        <tr>
+                            <td><code>AddLog(string message)</code></td>
+                            <td>Ajoute un message au journal (max 50 entrées)</td>
+                        </tr>
+                        <tr>
+                            <td><code>GetRecentLogs()</code></td>
+                            <td>Récupère les 50 derniers logs</td>
+                        </tr>
+                        <tr>
+                            <td><code>Clear()</code></td>
+                            <td>Réinitialise la progression et les logs</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Exemple d'Utilisation</h4>
+                <pre><code>var progressReporter = new ProgressReporter();
+progressReporter.OnProgressChanged = (info) =&gt;
+{
+    Console.WriteLine($"Progression: {info.Percentage:F1}%");
+    Console.WriteLine($"Vitesse: {info.SpeedBytesPerSecond / 1024:F2} KB/s");
+};
+
+await sftpService.CopyFileAsync(
+    "sftp.example.com", 22, "user", "pass",
+    "/remote/file.zip", "/local/dest/",
+    new Progress&lt;ProgressInfo&gt;(progressReporter.Report)
+);</code></pre>
+            </div>
+
+            <h2 id="file-explorer">📁 Explorateur de Fichiers</h2>
+
+            <h3>FileExplorerService</h3>
+
+            <div class="api-endpoint">
+                <h3>ListRemoteDirectoryAsync</h3>
+                <p><strong>Description:</strong> Liste les fichiers et dossiers d'un répertoire distant SFTP</p>
+
+                <pre><code>public async Task&lt;List&lt;FileEntry&gt;&gt; ListRemoteDirectoryAsync(
+    string host,
+    int port,
+    string username,
+    string password,
+    string remotePath
+)</code></pre>
+
+                <h4>FileEntry Structure</h4>
+                <pre><code>public class FileEntry
+{
+    public string Name { get; set; }
+    public string FullPath { get; set; }
+    public bool IsDirectory { get; set; }
+    public long Size { get; set; }
+    public DateTime? LastModified { get; set; }
+}</code></pre>
+
+                <h4>Retour</h4>
+                <p>Liste d'objets <code>FileEntry</code> représentant les fichiers et dossiers</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3>ListLocalDirectoryAsync</h3>
+                <p><strong>Description:</strong> Liste les fichiers et dossiers d'un répertoire local</p>
+
+                <pre><code>public async Task&lt;List&lt;FileEntry&gt;&gt; ListLocalDirectoryAsync(
+    string localPath
+)</code></pre>
+            </div>
+
+            <h2 id="error-handling">⚠️ Gestion des Erreurs</h2>
+
+            <h3>Types d'Exceptions</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exception</th>
+                        <th>Contexte</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>SshException</code></td>
+                        <td>Erreur de connexion SSH/SFTP</td>
+                        <td>Vérifier host, port, identifiants, firewall</td>
+                    </tr>
+                    <tr>
+                        <td><code>ArgumentException</code></td>
+                        <td>Paramètres invalides</td>
+                        <td>Valider les entrées utilisateur</td>
+                    </tr>
+                    <tr>
+                        <td><code>InvalidOperationException</code></td>
+                        <td>Opération invalide (ex: dossier sans --recursive)</td>
+                        <td>Ajouter le flag --recursive pour les dossiers</td>
+                    </tr>
+                    <tr>
+                        <td><code>UnauthorizedAccessException</code></td>
+                        <td>Permissions insuffisantes (local)</td>
+                        <td>Vérifier les permissions du dossier local</td>
+                    </tr>
+                    <tr>
+                        <td><code>IOException</code></td>
+                        <td>Erreur lecture/écriture fichier</td>
+                        <td>Vérifier espace disque, permissions, chemin valide</td>
+                    </tr>
+                    <tr>
+                        <td><code>TaskCanceledException</code></td>
+                        <td>Opération annulée par l'utilisateur</td>
+                        <td>Normal, pas d'action requise</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Messages d'Erreur Courants</h3>
+
+            <div class="api-endpoint">
+                <h4>"Connection refused"</h4>
+                <div class="warning">
+                    <strong>Causes:</strong>
+                    <ul>
+                        <li>Serveur SFTP inaccessible ou hors ligne</li>
+                        <li>Port incorrect (vérifier si c'est bien 22)</li>
+                        <li>Firewall bloquant la connexion</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="api-endpoint">
+                <h4>"Authentication failed"</h4>
+                <div class="warning">
+                    <strong>Causes:</strong>
+                    <ul>
+                        <li>Nom d'utilisateur ou mot de passe incorrect</li>
+                        <li>Compte verrouillé après trop de tentatives</li>
+                        <li>Authentification par clé requise (non supporté actuellement)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="api-endpoint">
+                <h4>"Path not found"</h4>
+                <div class="warning">
+                    <strong>Causes:</strong>
+                    <ul>
+                        <li>Le chemin distant n'existe pas</li>
+                        <li>Permissions insuffisantes sur le serveur SFTP</li>
+                        <li>Chemin relatif au lieu d'absolu</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Gestion des Erreurs dans le Code</h3>
+
+            <pre><code>try
+{
+    await sftpService.CopyFileAsync(
+        host, port, username, password,
+        remotePath, localPath, progress
+    );
+    Console.WriteLine("✅ Transfert réussi");
+}
+catch (SshException ex)
+{
+    Console.WriteLine($"❌ Erreur SFTP: {ex.Message}");
+    // Vérifier connexion réseau, identifiants
+}
+catch (UnauthorizedAccessException ex)
+{
+    Console.WriteLine($"❌ Permissions refusées: {ex.Message}");
+    // Vérifier permissions du dossier local
+}
+catch (IOException ex)
+{
+    Console.WriteLine($"❌ Erreur E/S: {ex.Message}");
+    // Vérifier espace disque, chemin valide
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"❌ Erreur inattendue: {ex.Message}");
+    // Logger pour investigation
+}</code></pre>
+
+            <h2>📖 Exemples Complets</h2>
+
+            <h3>Exemple 1: Transfert Simple avec Progression</h3>
+            <pre><code>using SftpCopyTool;
+
+var sftpService = new SftpService();
+var progress = new Progress&lt;ProgressInfo&gt;(info =&gt;
+{
+    Console.WriteLine($"📊 {info.Percentage:F1}% | " +
+                      $"⚡ {info.SpeedBytesPerSecond / 1024:F2} KB/s | " +
+                      $"📁 {info.CurrentFile}");
+});
+
+try
+{
+    await sftpService.CopyFileAsync(
+        "sftp.example.com",
+        22,
+        "admin",
+        "password123",
+        "/remote/file.tar.gz",
+        "/local/backup/",
+        progress
+    );
+    Console.WriteLine("✅ Transfert terminé avec succès!");
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"❌ Erreur: {ex.Message}");
+}</code></pre>
+
+            <h3>Exemple 2: Interface Web - Composant Blazor</h3>
+            <pre><code>@page "/copy"
+@inject SftpExecutionService SftpService
+
+&lt;h3&gt;SFTP Copy Tool&lt;/h3&gt;
+
+&lt;EditForm Model="@model" OnValidSubmit="@StartCopy"&gt;
+    &lt;InputText @bind-Value="model.Host" placeholder="Host" /&gt;
+    &lt;InputNumber @bind-Value="model.Port" placeholder="Port" /&gt;
+    &lt;InputText @bind-Value="model.Username" placeholder="Username" /&gt;
+    &lt;InputText type="password" @bind-Value="model.Password" placeholder="Password" /&gt;
+    &lt;InputText @bind-Value="model.RemotePath" placeholder="Remote Path" /&gt;
+    &lt;InputText @bind-Value="model.LocalPath" placeholder="Local Path" /&gt;
+    &lt;InputCheckbox @bind-Value="model.Recursive" /&gt; Recursive
+
+    &lt;button type="submit"&gt;Start Copy&lt;/button&gt;
+&lt;/EditForm&gt;
+
+@if (progress != null)
+{
+    &lt;div&gt;
+        &lt;p&gt;Progression: @progress.Percentage.ToString("F1")%&lt;/p&gt;
+        &lt;p&gt;Vitesse: @(progress.SpeedBytesPerSecond / 1024).ToString("F2") KB/s&lt;/p&gt;
+        &lt;p&gt;Fichier: @progress.CurrentFile&lt;/p&gt;
+    &lt;/div&gt;
+}
+
+@code {
+    private SftpModel model = new();
+    private ProgressInfo? progress;
+    private CancellationTokenSource? cts;
+
+    private async Task StartCopy()
+    {
+        cts = new CancellationTokenSource();
+        var progressReporter = new ProgressReporter();
+        progressReporter.OnProgressChanged = (info) =&gt;
+        {
+            progress = info;
+            StateHasChanged();
+        };
+
+        try
+        {
+            await SftpService.ExecuteAsync(
+                model.Host, model.Port, model.Username, model.Password,
+                model.RemotePath, model.LocalPath, model.Recursive,
+                progressReporter, cts.Token
+            );
+        }
+        catch (Exception ex)
+        {
+            // Handle error
+        }
+    }
+}</code></pre>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 CopyToNas - Documentation</p>
+        </footer>
+    </div>
+</body>
+</html>
