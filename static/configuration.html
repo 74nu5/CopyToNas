@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration - CopyToNas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+        }
+
+        .inline-code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #e83e8c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .config-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .badge-required {
+            background: #dc3545;
+        }
+
+        .badge-optional {
+            background: #6c757d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Configuration</h1>
+            <p>Options et paramètres de CopyToNas</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="getting-started.html">Démarrage</a>
+            <a href="configuration.html">Configuration</a>
+            <a href="api-reference.html">Référence API</a>
+        </nav>
+
+        <div class="content">
+            <h2>📋 Paramètres de Connexion SFTP</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>CLI Flag</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hôte</strong></td>
+                        <td><code>--host</code></td>
+                        <td>String</td>
+                        <td><span class="badge badge-required">Requis</span></td>
+                        <td>Adresse du serveur SFTP (ex: sftp.example.com)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Port</strong></td>
+                        <td><code>--port</code></td>
+                        <td>Integer</td>
+                        <td><span class="badge badge-optional">Optionnel</span></td>
+                        <td>Port SFTP (défaut: 22)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Utilisateur</strong></td>
+                        <td><code>--username</code></td>
+                        <td>String</td>
+                        <td><span class="badge badge-required">Requis</span></td>
+                        <td>Nom d'utilisateur pour la connexion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mot de passe</strong></td>
+                        <td><code>--password</code></td>
+                        <td>String</td>
+                        <td><span class="badge badge-required">Requis</span></td>
+                        <td>Mot de passe d'authentification (jamais stocké)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <strong>🔒 Sécurité:</strong> Le mot de passe n'est jamais stocké dans le localStorage ou dans des fichiers de configuration. Vous devez le saisir à chaque session pour des raisons de sécurité.
+            </div>
+
+            <h2>📂 Paramètres de Transfert</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>CLI Flag</th>
+                        <th>Type</th>
+                        <th>Requis</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Chemin distant</strong></td>
+                        <td><code>--remote-path</code></td>
+                        <td>String</td>
+                        <td><span class="badge badge-required">Requis</span></td>
+                        <td>Chemin du fichier ou dossier sur le serveur SFTP</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chemin local</strong></td>
+                        <td><code>--local-path</code></td>
+                        <td>String</td>
+                        <td><span class="badge badge-required">Requis</span></td>
+                        <td>Répertoire de destination local</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Récursif</strong></td>
+                        <td><code>--recursive</code></td>
+                        <td>Boolean</td>
+                        <td><span class="badge badge-optional">Optionnel</span></td>
+                        <td>Active la copie récursive pour les répertoires</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="config-card">
+                <h3>Exemples de Chemins</h3>
+
+                <h4>Fichier unique:</h4>
+                <pre><code>--remote-path /home/user/documents/rapport.pdf
+--local-path /mnt/nas/archives/</code></pre>
+
+                <h4>Répertoire complet:</h4>
+                <pre><code>--remote-path /home/user/photos/
+--local-path /mnt/nas/backup/
+--recursive</code></pre>
+            </div>
+
+            <h2>📝 Configuration de la Journalisation</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>CLI Flag</th>
+                        <th>Valeurs</th>
+                        <th>Défaut</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Niveau de log</strong></td>
+                        <td><code>--log-level</code></td>
+                        <td>Verbose, Debug, Information, Warning, Error, Fatal</td>
+                        <td>Information</td>
+                        <td>Niveau de détail des logs</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Niveaux de Log Détaillés</h3>
+
+            <div class="config-card">
+                <h4>🔍 Verbose</h4>
+                <p><strong>Usage:</strong> Débogage très détaillé</p>
+                <p><strong>Affiche:</strong> Toutes les opérations, y compris les détails internes</p>
+                <pre><code>--log-level Verbose</code></pre>
+            </div>
+
+            <div class="config-card">
+                <h4>🐛 Debug</h4>
+                <p><strong>Usage:</strong> Développement et diagnostic</p>
+                <p><strong>Affiche:</strong> Informations de débogage, progression détaillée</p>
+                <pre><code>--log-level Debug</code></pre>
+            </div>
+
+            <div class="config-card">
+                <h4>ℹ️ Information (Défaut)</h4>
+                <p><strong>Usage:</strong> Utilisation normale</p>
+                <p><strong>Affiche:</strong> Opérations principales, progression, résultats</p>
+                <pre><code>--log-level Information</code></pre>
+            </div>
+
+            <div class="config-card">
+                <h4>⚠️ Warning</h4>
+                <p><strong>Usage:</strong> Production, focus sur les problèmes</p>
+                <p><strong>Affiche:</strong> Avertissements et erreurs uniquement</p>
+                <pre><code>--log-level Warning</code></pre>
+            </div>
+
+            <div class="config-card">
+                <h4>❌ Error</h4>
+                <p><strong>Usage:</strong> Production minimale</p>
+                <p><strong>Affiche:</strong> Erreurs uniquement</p>
+                <pre><code>--log-level Error</code></pre>
+            </div>
+
+            <h2>🌐 Configuration Web (appsettings.json)</h2>
+
+            <p>L'interface web utilise un fichier <code class="inline-code">appsettings.json</code> pour sa configuration:</p>
+
+            <pre><code>{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Kestrel": {
+    "Endpoints": {
+      "Http": {
+        "Url": "http://localhost:5000"
+      }
+    }
+  }
+}</code></pre>
+
+            <h3>Options Configurables</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Section</th>
+                        <th>Paramètre</th>
+                        <th>Description</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Logging</strong></td>
+                        <td>LogLevel.Default</td>
+                        <td>Niveau de log global</td>
+                        <td>"Debug", "Information"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kestrel</strong></td>
+                        <td>Endpoints.Http.Url</td>
+                        <td>URL d'écoute du serveur</td>
+                        <td>"http://localhost:8080"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AllowedHosts</strong></td>
+                        <td>-</td>
+                        <td>Hôtes autorisés</td>
+                        <td>"*" ou "example.com"</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>💾 Persistance des Données (localStorage)</h2>
+
+            <p>L'interface web utilise le localStorage du navigateur pour sauvegarder automatiquement certains paramètres entre les sessions.</p>
+
+            <h3>Données Sauvegardées</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Clé localStorage</th>
+                        <th>Persisté</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hôte SFTP</td>
+                        <td><code>sftp_host</code></td>
+                        <td>✅ Oui</td>
+                    </tr>
+                    <tr>
+                        <td>Port SFTP</td>
+                        <td><code>sftp_port</code></td>
+                        <td>✅ Oui</td>
+                    </tr>
+                    <tr>
+                        <td>Nom d'utilisateur</td>
+                        <td><code>sftp_username</code></td>
+                        <td>✅ Oui</td>
+                    </tr>
+                    <tr>
+                        <td>Mot de passe</td>
+                        <td>-</td>
+                        <td>❌ Non (sécurité)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info">
+                <strong>🔐 Protection:</strong> Pour des raisons de sécurité, le mot de passe n'est jamais sauvegardé. Vous devez le saisir à chaque nouvelle session.
+            </div>
+
+            <h3>Effacer les Données Sauvegardées</h3>
+            <p>Pour effacer les paramètres sauvegardés, ouvrez la console de votre navigateur (F12) et exécutez:</p>
+            <pre><code>localStorage.clear();</code></pre>
+
+            <h2>⚡ Configuration de Performance</h2>
+
+            <h3>Suivi de Progression</h3>
+            <p>Le système de suivi de progression est configuré pour optimiser les performances:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paramètre</th>
+                        <th>Valeur</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Intervalle de mise à jour</td>
+                        <td>500 ms</td>
+                        <td>Fréquence minimale entre les mises à jour UI</td>
+                    </tr>
+                    <tr>
+                        <td>Seuil de pourcentage</td>
+                        <td>10%</td>
+                        <td>Mise à jour forcée tous les 10% de progression</td>
+                    </tr>
+                    <tr>
+                        <td>Historique des logs (Web)</td>
+                        <td>50 entrées</td>
+                        <td>Nombre de logs affichés en temps réel</td>
+                    </tr>
+                    <tr>
+                        <td>Rotation des logs (fichier)</td>
+                        <td>Quotidienne</td>
+                        <td>Nouveau fichier chaque jour</td>
+                    </tr>
+                    <tr>
+                        <td>Rétention des logs</td>
+                        <td>10 jours</td>
+                        <td>Les fichiers plus anciens sont supprimés</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info">
+                <strong>💡 Astuce:</strong> Ces valeurs sont codées en dur pour des performances optimales. Pour les modifier, vous devez ajuster le code source dans <code class="inline-code">src/ProgressStream.cs</code> et <code class="inline-code">web/Services/ProgressReporter.cs</code>.
+            </div>
+
+            <h2>🔧 Variables d'Environnement</h2>
+
+            <p>CopyToNas peut également être configuré via des variables d'environnement:</p>
+
+            <pre><code># Niveau de log
+export ASPNETCORE_LOGGING__LOGLEVEL__DEFAULT=Debug
+
+# URL de l'application web
+export ASPNETCORE_URLS=http://localhost:8080
+
+# Environnement
+export ASPNETCORE_ENVIRONMENT=Development</code></pre>
+
+            <h2>📊 Exemples de Configuration Complète</h2>
+
+            <div class="config-card">
+                <h3>Scénario 1: Transfert Simple en Production</h3>
+                <pre><code>dotnet run --project src -- \
+  --host sftp.prod.example.com \
+  --username backup-user \
+  --password "SecureP@ssw0rd!" \
+  --remote-path /data/backup.tar.gz \
+  --local-path /mnt/nas/backups/ \
+  --log-level Warning</code></pre>
+                <p><strong>Cas d'usage:</strong> Transfert automatisé avec logs minimaux</p>
+            </div>
+
+            <div class="config-card">
+                <h3>Scénario 2: Copie Récursive en Développement</h3>
+                <pre><code>dotnet run --project src -- \
+  --host sftp.dev.example.com \
+  --port 2222 \
+  --username dev-user \
+  --password "DevPass123" \
+  --remote-path /var/www/html \
+  --local-path /home/user/workspace/backup/ \
+  --recursive \
+  --log-level Debug</code></pre>
+                <p><strong>Cas d'usage:</strong> Développement avec logs détaillés et port personnalisé</p>
+            </div>
+
+            <div class="config-card">
+                <h3>Scénario 3: Interface Web sur Port Personnalisé</h3>
+                <pre><code>cd web
+export ASPNETCORE_URLS=http://0.0.0.0:8080
+export ASPNETCORE_LOGGING__LOGLEVEL__DEFAULT=Information
+dotnet run</code></pre>
+                <p><strong>Cas d'usage:</strong> Serveur web accessible depuis d'autres machines du réseau</p>
+            </div>
+
+            <h2>✅ Validation de Configuration</h2>
+
+            <div class="success">
+                <strong>Checklist de Configuration:</strong>
+                <ul>
+                    <li>✓ Serveur SFTP accessible (vérifier avec <code class="inline-code">ping</code> ou <code class="inline-code">telnet</code>)</li>
+                    <li>✓ Identifiants SFTP valides</li>
+                    <li>✓ Permissions en lecture sur les fichiers distants</li>
+                    <li>✓ Permissions en écriture sur le répertoire local</li>
+                    <li>✓ Espace disque suffisant pour les transferts</li>
+                    <li>✓ Firewall autorisant les connexions sortantes sur le port SFTP</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 CopyToNas - Documentation</p>
+        </footer>
+    </div>
+</body>
+</html>
