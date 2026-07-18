@@ -1,14 +1,4 @@
-# SF## Fonctionnalités
-
-- 🚀 Copie de fichiers individuels depuis un serveur SFTP
-- 📁 Copie récursive de dossiers et de leurs sous-éléments
-- 🔒 Support des connexions SFTP sécurisées
-- ⏱️ **Suivi de progression en temps réel** avec vitesse de téléchargement
-- 📋 **Logging avancé avec Serilog** - Niveaux configurables et rotation des fichiers
-- 😀 Logging détaillé avec emojis pour une meilleure lisibilité
-- ⚡ Gestion d'erreurs robuste
-- 🐧 Optimisé pour Linux avec support systemd
-- 📦 Installation automatiséeol
+# SftpCopyTool
 
 Outil en ligne de commande pour copier des fichiers et dossiers depuis un serveur SFTP vers un système local Linux.
 
@@ -17,8 +7,9 @@ Outil en ligne de commande pour copier des fichiers et dossiers depuis un serveu
 - 🚀 Copie de fichiers individuels depuis un serveur SFTP
 - 📁 Copie récursive de dossiers et de leurs sous-éléments
 - 🔒 Support des connexions SFTP sécurisées
-- � **Suivi de progression en temps réel** avec vitesse de téléchargement
-- �📋 Logging détaillé avec emojis pour une meilleure lisibilité
+- ⏱️ **Suivi de progression en temps réel** avec vitesse de téléchargement
+- 📋 **Logging avancé avec Serilog** - Niveaux configurables et rotation des fichiers
+- 😀 Logging détaillé avec emojis pour une meilleure lisibilité
 - ⚡ Gestion d'erreurs robuste
 - 🐧 Optimisé pour Linux avec support systemd
 - 📦 Installation automatisée
